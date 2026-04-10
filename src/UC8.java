@@ -1,12 +1,12 @@
 import java.util.*;
 import java.util.stream.*;
 
-// Bogie class
-class Bogie {
+// TrainUnit class (generic name)
+class TrainUnit {
     String name;
     int capacity;
 
-    Bogie(String name, int capacity) {
+    TrainUnit(String name, int capacity) {
         this.name = name;
         this.capacity = capacity;
     }
@@ -20,30 +20,29 @@ public class UC8 {
 
     public static void main(String[] args) {
 
-        // Welcome message
         System.out.println("=== Train Consist Management App ===");
 
-        // Create list of bogies (same as UC7)
-        List<Bogie> bogies = new ArrayList<>();
-        bogies.add(new Bogie("Sleeper", 72));
-        bogies.add(new Bogie("AC Chair", 54));
-        bogies.add(new Bogie("First Class", 24));
+        // Create list of train units
+        List<TrainUnit> units = new ArrayList<>();
+        units.add(new TrainUnit("Sleeper", 72));
+        units.add(new TrainUnit("AC Chair", 54));
+        units.add(new TrainUnit("First Class", 24));
 
-        // Filter bogies with capacity > 60
-        List<Bogie> filteredBogies = bogies.stream()
-                .filter(b -> b.capacity > 60)
+        // Filter units with capacity > 60
+        List<TrainUnit> filteredUnits = units.stream()
+                .filter(u -> u.capacity > 60)
                 .collect(Collectors.toList());
 
-        // Display filtered bogies
-        System.out.println("\nFiltered Bogies (Capacity > 60):");
-        for (Bogie b : filteredBogies) {
-            System.out.println(b);
+        // Display filtered units
+        System.out.println("\nFiltered Units (Capacity > 60):");
+        for (TrainUnit u : filteredUnits) {
+            System.out.println(u);
         }
 
-        // Show original list remains unchanged
-        System.out.println("\nOriginal Bogie List:");
-        for (Bogie b : bogies) {
-            System.out.println(b);
+        // Original list remains unchanged
+        System.out.println("\nOriginal Unit List:");
+        for (TrainUnit u : units) {
+            System.out.println(u);
         }
     }
 }
